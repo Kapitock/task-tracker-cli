@@ -6,6 +6,20 @@ public class TaskManager {
     // Список задач
     private List<Task> tasks;
 
+    /**
+     * Метод для поиска задачи
+     * @param id задачи
+     * @return возвращает, найденную задачу либо null
+     */
+    private Task findTask(int id) {
+        for (Task t : tasks) {
+            if (t.getId() == id) {
+                return t;
+            }
+        }
+        return null;
+    }
+
     // Конструктор
     public TaskManager() {
         this.tasks = FileHandler.loadTask();
@@ -27,20 +41,6 @@ public class TaskManager {
         tasks.add(new Task(id, description));
         FileHandler.saveTasks(tasks);
         System.out.println("Task added (ID: " + id + ")");
-    }
-
-    /**
-     * Метод для поиска задачи
-     * @param id задачи
-     * @return возвращает, найденную задачу либо null
-     */
-    public Task findTask(int id) {
-        for (Task t : tasks) {
-            if (t.getId() == id) {
-                return t;
-            }
-        }
-        return null;
     }
 
     /**
@@ -74,7 +74,11 @@ public class TaskManager {
         }
     }
 
-
+    /**
+     * 
+     * @param id
+     * @param status
+     */
     public void statusTask (int id, String status) {
         Task task = findTask(id);
         if (task != null) {
